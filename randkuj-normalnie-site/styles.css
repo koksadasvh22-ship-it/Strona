@@ -81,9 +81,6 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-bottom-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 26px; background: var(--paper); clip-path: polygon(0 80%, 9% 47%, 22% 67%, 36% 28%, 53% 70%, 69% 35%, 84% 62%, 100% 26%, 100% 100%, 0 100%); }
 @keyframes float { 0%,100% { transform: translate(12px, 5px) rotate(0deg); } 50% { transform: translate(12px, -8px) rotate(-.7deg); } }
 
-.marquee-band { overflow: hidden; background: linear-gradient(90deg, #dfc9ff, #f7c8df, #dfc9ff); color: #28163f; padding: 12px 0; }
-.marquee-track { display: flex; align-items: center; justify-content: space-around; gap: 34px; width: max-content; min-width: 100%; font-size: 10px; font-weight: 900; letter-spacing: .2em; white-space: nowrap; }
-.marquee-track i { color: #9258cd; font-style: normal; font-size: 15px; }
 .section { padding: 110px 0; }
 .section-light { background: var(--paper); color: var(--dark-text); }
 .section-heading { max-width: 780px; margin-bottom: 46px; }
@@ -330,9 +327,7 @@ h1, h2, h3, p { margin-top: 0; }
   .note-one { top:7%;right:2%; }
   .note-two { bottom:8%;left:2%; }
   .visual-caption { font-size:7px;bottom:-10px; }
-  .marquee-band { padding:10px 0; }
-  .marquee-track { gap:20px;font-size:8px; }
-  .section { padding:76px 0; }
+      .section { padding:76px 0; }
   .problem-section,.content-section,.preview-section,.workbook-section,.benefits-section,.audience-section,.offer-section,.faq-section { padding-top:76px;padding-bottom:80px; }
   .section-heading { margin-bottom:30px; }
   .section-heading h2,.preview-copy h2,.workbook-copy h2,.audience-copy h2,.sources-heading h2,.faq-intro h2 { font-size:36px; }
