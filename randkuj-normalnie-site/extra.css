@@ -133,3 +133,67 @@ netlify-drawer, #netlify-drawer, [id*="netlify-drawer"], [class*="netlify-badge"
 
 @media (max-width: 1000px) { .mx-plan { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .mx-ex-grid { grid-template-columns: 1fr; } .mx-plan { grid-template-columns: 1fr; } }
+
+/* ===== Wersja 2: czytelność, rytm i mocniejszy przycisk zakupu ===== */
+:root { --go: #9bd26c; --go-2: #b6e58a; }
+body { font-size: 17px; line-height: 1.65; }
+
+/* nagłówki: luźniejszy kerning (poprzednio zbyt ścieśniony) */
+.hero h1 { letter-spacing: -.04em; line-height: 1.02; }
+.section-heading h2, .preview-copy h2, .workbook-copy h2, .audience-copy h2,
+.sources-heading h2, .faq-intro h2, .offer-details h2 { letter-spacing: -.035em; line-height: 1.1; }
+.section-heading p { font-size: 17px; line-height: 1.65; }
+.hero-lead { font-size: clamp(19px, 1.7vw, 23px); }
+.hero-sub { font-size: 17px; }
+.hero-meta { font-size: 14px; }
+.hero-note { font-size: 13px; }
+
+/* przycisk zakupu w kolorze „dobrze” z filmów: wysoki kontrast na fiolecie */
+.button-primary, .offer-buy .button-primary {
+  color: #12240a; background: linear-gradient(180deg, var(--go-2), var(--go));
+  box-shadow: 0 10px 30px rgba(155,210,108,.28), inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.button-primary:hover, .offer-buy .button-primary:hover { box-shadow: 0 16px 40px rgba(155,210,108,.42); filter: brightness(1.04); }
+.button { padding-block: 16px; font-size: 16px; }
+.mx-sticky .button { padding-block: 12px; }
+
+/* karty i opisy: większy tekst, wyraźniejsza hierarchia */
+.problem-card h3, .chapter-card h3, .benefit-card h3 { font-size: 18px; }
+.problem-card p, .chapter-card p, .benefit-card p { font-size: 15.5px; line-height: 1.65; }
+.audience-list li, .check-list li { font-size: 16px; }
+.mx-chap .mx-t { font-size: 16px; }
+.mx-body { font-size: 15px; }
+.mx-ex-bad, .mx-ex-good { font-size: 16px; }
+.mx-plan p { font-size: 15.5px; }
+.faq-question, .faq-item summary { font-size: 17px; }
+.faq-answer { font-size: 16px; }
+.section-kicker { font-size: 12px; letter-spacing: .16em; }
+
+/* rytm sekcji: mniej pustki, spójne odstępy */
+.section { padding: clamp(64px, 8vw, 104px) 0; }
+.section-heading { margin-bottom: clamp(30px, 4vw, 46px); }
+
+/* hero: większa makieta, wyraźniejszy układ */
+.hero { padding-top: 64px; }
+.hero-mockup { width: min(118%, 740px); }
+
+/* karta oferty: cena na pierwszym planie */
+.price-value { font-size: clamp(34px, 4vw, 46px); }
+
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .hero { padding: 36px 0 28px; }
+  .hero h1 { font-size: clamp(42px, 12.5vw, 56px); letter-spacing: -.035em; }
+  .hero-actions .button { width: 100%; }
+  .hero-meta { font-size: 13px; gap: 12px; }
+  .section { padding: 56px 0; }
+  .section-heading h2 { font-size: clamp(30px, 8.6vw, 38px); }
+  .problem-card p, .chapter-card p, .benefit-card p { font-size: 15px; }
+  .hero-mockup { width: min(100%, 460px); transform: none; }
+}
+
+@media (max-width: 760px) {
+  .problem-card, .chapter-card { min-height: 0; }
+  .button-large { font-size: 15px; }
+  .hero-meta span:nth-child(2) { flex: 1 1 100%; }
+}
