@@ -206,3 +206,29 @@ body { font-size: 17px; line-height: 1.65; }
 
 /* grafika workbooka z animowanymi postaciami */
 .workbook-visual img { object-position: center 40%; }
+
+/* ===== Wersja 3: krótsza strona ===== */
+.mx-pain-section { padding: 80px 0; }
+.mx-pain { list-style: none; margin: 0 auto 28px; padding: 0; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mx-pain li { display: flex; gap: 14px; align-items: center; padding: 16px 18px; background: #fff; border: 1px solid rgba(146,106,202,.18); border-radius: 18px; color: #2b1b40; font-size: 16px; font-weight: 600; line-height: 1.4; box-shadow: 0 10px 26px rgba(82,54,125,.06); }
+.mx-pain li b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #efe4ff; color: #7d4fc0; font-size: 15px; }
+.mx-pain-flow { max-width: 900px; margin: 0 auto; border-radius: 26px; background: linear-gradient(160deg,#221540,#191136); padding: 6px; }
+.mx-pain-note { text-align: center; margin: 22px auto 0; max-width: 620px; color: #5e4f76; font-size: 16px; }
+.mx-ex-section { padding-top: 80px; padding-bottom: 80px; }
+.faq-answer a { color: #d8b8ff; text-decoration: underline; }
+@media (max-width: 760px) {
+  .mx-pain-section { padding: 60px 0; }
+  .mx-pain { grid-template-columns: 1fr; }
+  .mx-pain li { font-size: 15px; padding: 13px 14px; }
+  .mx-pain-flow .journey-flow { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 4px; padding: 16px 10px; }
+  .mx-pain-flow .journey-step { flex: 1 1 0; padding: 0; border: 0; gap: 6px; }
+  .mx-pain-flow .journey-icon { width: 40px; height: 40px; font-size: 17px; border-radius: 12px; }
+  .mx-pain-flow .journey-step strong { font-size: 10.5px; }
+  .mx-pain-flow .journey-step small, .mx-pain-flow .journey-arrow { display: none; }
+  .hero-visual { margin-top: 8px; }
+}
+@media (max-width: 380px) {
+  .mx-pain-flow .journey-flow { padding: 14px 6px; gap: 2px; }
+  .mx-pain-flow .journey-step strong { font-size: 8.6px; letter-spacing: -.01em; }
+  .mx-pain-flow .journey-icon { width: 36px; height: 36px; font-size: 15px; }
+}
