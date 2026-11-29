@@ -232,3 +232,9 @@ body { font-size: 17px; line-height: 1.65; }
   .mx-pain-flow .journey-step strong { font-size: 8.6px; letter-spacing: -.01em; }
   .mx-pain-flow .journey-icon { width: 36px; height: 36px; font-size: 15px; }
 }
+
+/* dolny pasek zakupu: przycisk w jednej linii */
+.mx-sticky > div { min-width: 0; }
+.mx-sticky strong { line-height: 1.3; }
+.mx-sticky .button { flex: none; white-space: nowrap; padding: 12px 20px; font-size: 15px; }
+@media (max-width: 360px) { .mx-sticky .button { padding: 11px 15px; font-size: 14px; } .mx-sticky strong { font-size: 12px; } }
