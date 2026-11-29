@@ -49,11 +49,39 @@
     openModal(title, `<p>${body}</p>${contact}${link}`, 'i');
   }
 
+
+  function consentModal() {
+    const terms = config.termsUrl || 'regulamin.html';
+    openModal('Zanim przejdziesz do płatności', `
+      <p>E-book to plik PDF, który dostajesz od razu po opłaceniu zamówienia.</p>
+      <label class="consent-box">
+        <input type="checkbox" id="consent-check">
+        <span>Wyrażam zgodę na dostarczenie e-booka (treści cyfrowej) przed upływem 14 dni na odstąpienie od umowy i przyjmuję do wiadomości, że po jego dostarczeniu <b>tracę prawo odstąpienia od umowy</b>. Akceptuję <a href="${terms}" target="_blank" rel="noopener">regulamin</a>.</span>
+      </label>
+      <a class="button button-primary button-full modal-action consent-go is-disabled" id="consent-go" href="${config.checkoutUrl}" target="_blank" rel="noopener noreferrer" aria-disabled="true">Przejdź do płatności ↗</a>
+      <p class="consent-small">Płatność i dostarczenie pliku obsługuje platforma Naffy.</p>`, '✓');
+    const check = document.getElementById('consent-check');
+    const go = document.getElementById('consent-go');
+    check.addEventListener('change', () => {
+      go.classList.toggle('is-disabled', !check.checked);
+      go.setAttribute('aria-disabled', check.checked ? 'false' : 'true');
+    });
+    go.addEventListener('click', (event) => {
+      if (!check.checked) { event.preventDefault(); check.focus(); check.parentElement.classList.add('shake'); setTimeout(() => check.parentElement.classList.remove('shake'), 500); return; }
+      setTimeout(closeModal, 300);
+    });
+    check.focus();
+  }
+
   document.querySelectorAll('[data-buy]').forEach((button) => {
     if (config.checkoutUrl) {
       button.setAttribute('href', config.checkoutUrl);
       button.setAttribute('target', '_blank');
       button.setAttribute('rel', 'noopener noreferrer');
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        consentModal();
+      });
     } else {
       button.addEventListener('click', (event) => {
         event.preventDefault();
