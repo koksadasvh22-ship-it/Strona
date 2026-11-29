@@ -238,3 +238,13 @@ body { font-size: 17px; line-height: 1.65; }
 .mx-sticky strong { line-height: 1.3; }
 .mx-sticky .button { flex: none; white-space: nowrap; padding: 12px 20px; font-size: 15px; }
 @media (max-width: 360px) { .mx-sticky .button { padding: 11px 15px; font-size: 14px; } .mx-sticky strong { font-size: 12px; } }
+
+/* okno zgody przed płatnością */
+.consent-box { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin: 6px 0 16px; padding: 14px 14px; border-radius: 16px; background: #fff; border: 1.5px solid rgba(140,92,200,.35); cursor: pointer; }
+.consent-box input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: #6fae3d; cursor: pointer; }
+.consent-box span { color: #3a2a52; font-size: 13.5px; line-height: 1.55; }
+.consent-box a { color: #7d4fc0; text-decoration: underline; }
+.consent-go.is-disabled { opacity: .45; filter: grayscale(.4); }
+.consent-small { font-size: 11.5px !important; margin: 12px 0 0 !important; }
+.consent-box.shake { animation: consentShake .4s ease; border-color: #e0567a; }
+@keyframes consentShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
