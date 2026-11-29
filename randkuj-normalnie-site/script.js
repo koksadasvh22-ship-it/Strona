@@ -20,6 +20,15 @@
   document.querySelectorAll('[data-legal=privacy]').forEach((a) => { if (config.privacyUrl) { a.href = config.privacyUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
   document.querySelectorAll('[data-legal=contact]').forEach((a) => { if (config.sellerEmail && !config.sellerEmail.startsWith('[')) a.href = 'mailto:' + config.sellerEmail; });
 
+
+  // czysty adres: randkujnormalnie.pl zamiast /index.html#top
+  try {
+    let path = location.pathname, hash = location.hash;
+    if (path.endsWith('/index.html')) path = path.slice(0, -'index.html'.length);
+    if (hash === '#top') hash = '';
+    if (path !== location.pathname || hash !== location.hash) history.replaceState(null, '', path + location.search + hash);
+  } catch (e) {}
+
   function openModal(title, html, icon = '♡') {
     modalTitle.textContent = title;
     modalContent.innerHTML = html;
